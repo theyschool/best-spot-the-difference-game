@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Worlds — Spot the Difference</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span></div>
+      <div>
+        <h1>Twin Worlds</h1>
+        <p id="levelName">Level 1 · Sunny Garden</p>
+      </div>
+    </div>
+    <div id="counter" title="Differences still hiding">
+      <span id="leftNum">5</span><span id="leftWord">LEFT<br>TO FIND</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+      <div class="stat"><label>COMBO</label><strong id="combo">×1</strong></div>
+      <div class="stat"><label>TIME</label><strong id="clock">1:30</strong></div>
+    </div>
+    <div class="actions">
+      <button id="hintBtn" title="Hint (H)">💡 Hint <span id="hintCount">3</span></button>
+      <button id="pauseBtn" title="Pause (P)">⏸</button>
+      <button id="restartBtn" title="Restart level (R)">↻</button>
+      <button id="soundBtn" title="Sound on/off (M)">🔊</button>
+    </div>
+  </header>
+  <div id="timebar"><div id="timefill"></div></div>
+  <main id="stage">
+    <figure class="panel">
+      <figcaption>ORIGINAL</figcaption>
+      <canvas id="left" width="560" height="420"></canvas>
+    </figure>
+    <div id="vs" aria-hidden="true">≠</div>
+    <figure class="panel">
+      <figcaption>TWIN</figcaption>
+      <canvas id="right" width="560" height="420"></canvas>
+    </figure>
+    <div id="overlay" class="hidden">
+      <div class="card">
+        <h2 id="ovTitle">Twin Worlds</h2>
+        <p id="ovText"></p>
+        <button id="ovBtn">Play</button>
+        <p class="keys">Click a difference on either picture · Wrong click −5s<br>
+        <b>H</b> hint · <b>P</b> pause · <b>R</b> restart · <b>M</b> mute</p>
+      </div>
+    </div>
+  </main>
+  <footer id="dots" aria-label="Found progress"></footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
