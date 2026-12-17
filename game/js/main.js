@@ -38,7 +38,10 @@ function syncHud(pop = false) {
   $('leftNum').textContent = left();
   $('score').textContent = game.score.toLocaleString('en-US');
   const combo = $('combo');
-  combo.textContent = '×' + (1 + Math.min(game.combo, 9));
+  // Praise escalates with the streak so a long run feels different from the first lucky find.
+  const praise = ['', '', 'Nice!', 'Sharp eyes!', 'On fire!', 'Unstoppable!', 'Eagle-eyed!', 'Legendary!', 'Twin-vision!'];
+  const word = praise[Math.min(game.combo, praise.length - 1)];
+  combo.textContent = (word ? word + ' ' : '') + '×' + (1 + Math.min(game.combo, 9));
   combo.className = game.combo >= 2 ? 'hot' : '';
   $('hintCount').textContent = game.hints;
   $('hintBtn').disabled = game.hints <= 0 || !game.playing;
